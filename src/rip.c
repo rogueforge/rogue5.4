@@ -58,10 +58,14 @@ char monst;
 	    delwin(Hw);
     }
 
-    if (Fd >= 0)
-	outf = fdopen(Fd, "w");
-    else
+    outf = NULL;
+    top_ten = NULL;
+    if (Fd >= 0 && (outf = fdopen(Fd, "w")) != NULL)
+	top_ten = (SCORE *) malloc(Numscores * sizeof (SCORE));
+    if (top_ten == NULL)
     {
+	if (outf != NULL)
+	    fclose(outf);
 	if (flags >= 0
 #ifdef MASTER
 	    || Wizard
@@ -70,8 +74,6 @@ char monst;
 	    goto play_again;
 	return;
     }
-
-    top_ten = (SCORE *) malloc(Numscores * sizeof (SCORE));
     memset((char *) top_ten, 0, Numscores * sizeof (SCORE));
     endp = &top_ten[Numscores];
     for (scp = top_ten; scp < endp; scp++)
