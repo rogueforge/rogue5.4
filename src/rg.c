@@ -205,7 +205,7 @@ unsigned long amount;
  *	command()	tells rg_safe() when it is about to read a
  *			command; S is save_game(), and + asks
  *			rg_passwd()
- *	auto_save()	asks rg_fresh() whether the player has typed
+ *	save_file()	asks rg_fresh() whether the player has typed
  *			anything since the game was given back
  *	save.c		save_file() writes a game with rg_save(), and
  *			restore() reads one with rg_load(), asks

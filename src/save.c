@@ -135,7 +135,9 @@ int sig;
 	signal(i, SIG_IGN);
     if (rg_playing())		/* a file being played back is cut short */
 	rg_refuse("Sorry, saved game was not played back.");
+#ifdef notdef
     if (sig != 0)		/* only the end of the input saves */
+#endif
 	File_name[0] = '\0';
     if (stat(File_name, &Sbuf) >= 0 && (Sbuf.st_mode & S_IFMT) == S_IFREG)
 	unlink(File_name);
@@ -145,7 +147,7 @@ int sig;
 	&& !save_file(savef))
 	    unlink(File_name);
     endwin();
-    exit(rg_fresh() ? 1 : 0);
+    exit(1);
 }
 
 /*
