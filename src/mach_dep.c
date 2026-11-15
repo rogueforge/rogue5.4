@@ -96,8 +96,18 @@ init_check()
  */
 open_score()
 {
+    register int i;
+
+    while ((i = open("/dev/null", O_RDWR)) >= 0 && i < 3)
+	continue;
+    if (i >= 3)
+	close(i);
 #ifdef SCOREFILE
-    Fd = open(SCOREFILE, 2);
+    if ((Fd = open(SCOREFILE, 2)) >= 0 && Fd < 3)
+    {
+	close(Fd);		/* there was no /dev/null to open there */
+	Fd = -1;
+    }
 #else
     Fd = -1;
 #endif
