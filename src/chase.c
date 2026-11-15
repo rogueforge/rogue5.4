@@ -31,8 +31,11 @@ runners()
 	    wastarget = on(*tp, ISTARGET);
 	    if (!move_monst(tp))
 		continue;
+	    ntp = next(tp);
 	    if (on(*tp, ISFLY) && dist_cp(&Hero, &tp->t_pos) >= 3)
-		move_monst(tp);
+		if (!move_monst(tp))
+		    continue;
+	    ntp = next(tp);
 	    if (wastarget && !ce(orig_pos, tp->t_pos))
 	    {
 		tp->t_flags &= ~ISTARGET;

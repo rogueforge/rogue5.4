@@ -138,6 +138,7 @@ register THING *mp;
     register int oldhp;
     char ch;
 
+    ch = FALSE;
     /*
      * Since this is an attack, stop running and any healing that was
      * going on at the time.
