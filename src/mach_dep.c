@@ -155,7 +155,7 @@ getltchars()
     ioctl(1, TIOCGLTC, &Ltc);
     Got_ltc = TRUE;
     Orig_dsusp = Ltc.t_dsuspc;
-    if (Orig_dsusp == CTRL(Y))
+    if (Orig_dsusp == CTRL('Y'))
     {
 	Ltc.t_dsuspc = Ltc.t_suspc;
 	ioctl(1, TIOCSLTC, &Ltc);
