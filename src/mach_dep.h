@@ -13,6 +13,7 @@
  */
 
 #include <stdarg.h>
+#include <time.h>
 
 /*
  * Don't change the constants, since they are used for sizes in many
@@ -67,4 +68,4 @@ int	auto_save(), come_down(), doctor(), endit(), land(), leave(),
 int	checkout();
 #endif
 
-long	lseek(), time();
+long	lseek();
