@@ -47,6 +47,7 @@ char monst;
     bool locked = TRUE;
     bool norec;
     struct rlimit lim;
+    sigset_t set, oset;
 
     norec = !rg_result(amount, flags, monst);
     start_score();
@@ -140,7 +141,11 @@ char monst;
     if (sc2 != NULL)
     {
 	fp = signal(SIGINT, SIG_IGN);
+	sigfillset(&set);
+	sigprocmask(SIG_BLOCK, &set, &oset);
 	wr_score(top_ten, outf);
+	fflush(outf);
+	sigprocmask(SIG_SETMASK, &oset, (sigset_t *) NULL);
 	signal(SIGINT, fp);
     }
     fclose(outf);
