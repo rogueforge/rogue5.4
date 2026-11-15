@@ -431,6 +431,9 @@ shell()
     else if (pid == 0)
     {
 	signal(SIGINT, SIG_DFL);
+#ifdef SIGXFSZ
+	signal(SIGXFSZ, SIG_DFL);
+#endif
 	signal(SIGHUP, SIG_DFL);
 	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", (char *) 0);
 	perror("No shelly");
