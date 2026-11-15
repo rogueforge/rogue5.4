@@ -91,6 +91,8 @@ char monst;
     if (Noscore || !locked)
 	goto display;
     uid = getuid();
+    if (amount > (unsigned short) ~0)	/* all that sc_score holds */
+	amount = (unsigned short) ~0;
     for (scp = top_ten; scp < endp; scp++)
 	if (amount > scp->sc_score)
 	    break;
