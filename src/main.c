@@ -391,6 +391,7 @@ shell()
 	perror("forking shell");
     else if (pid == 0)
     {
+	signal(SIGINT, SIG_DFL);
 	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", (char *) 0);
 	perror("No shelly");
 	exit(-1);
@@ -401,7 +402,11 @@ shell()
 	signal(SIGQUIT, SIG_IGN);
 	while (waitpid(pid, &ret_status, 0) != pid && errno != ECHILD)
 	    continue;
+#ifdef notdef
 	signal(SIGINT, quit);
+#else
+	signal(SIGINT, SIG_IGN);
+#endif
 	signal(SIGQUIT, endit);
 	printf("\n[Press return to continue]");
 	fflush(stdout);
