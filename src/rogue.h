@@ -488,7 +488,7 @@ extern int	A_class[], Count, Food_left, Hungry_state, Inpack,
 
 extern unsigned int	Numscores;
 
-extern long	E_levels[], Seed;
+extern long	Dnum, E_levels[], Seed;
 
 extern WINDOW	*Hw;
 

@@ -385,7 +385,6 @@ THING *Cur_weapon;			/* Which weapon he is weilding */
 THING Player;				/* His stats */
 struct room *Oldrp;			/* Roomin(&Oldpos) */
 struct room Rooms[MAXROOMS];		/* One for each room -- A level */
-coord nh;				/* New Hero position */
 
 #ifdef TIOCGLTC
 struct ltchars Ltc;		/* needed to change ^Y to not be suspchar */

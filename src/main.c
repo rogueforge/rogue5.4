@@ -10,7 +10,6 @@
 #include <signal.h>
 #include <pwd.h>
 #include "rogue.h"
-long Dnum;
 
 /*
  * main:
