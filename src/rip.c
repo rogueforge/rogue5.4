@@ -46,6 +46,7 @@ char monst;
     int uid;
     bool locked = TRUE;
     bool norec;
+    char *why;
     struct rlimit lim;
     sigset_t set, oset;
 
@@ -88,7 +89,14 @@ char monst;
     }
     if (!Noscore)
 	locked = lock_score();	/* closing the file lets it go */
+    why = locked ? NULL : "was kept locked";
     i = rd_score(top_ten, Fd);
+    if (i < 0)
+    {
+	fclose(outf);		/* which lets the lock go */
+	locked = FALSE;
+	why = "could not be read";
+    }
     for (scp = sc2 = top_ten; scp < endp; scp++)
 	if ((char *) (scp + 1) - (char *) top_ten <= i && scp->sc_score != 0
 	    && scp->sc_flags <= 3)
@@ -99,7 +107,7 @@ char monst;
      * Insert her in list if need be
      */
     sc2 = NULL;
-    if (Noscore || !locked)
+    if (Noscore || why != NULL)
 	goto display;
     uid = getuid();
     if (amount > (unsigned short) ~0)	/* all that sc_score holds */
@@ -159,18 +167,19 @@ char monst;
     }
     fclose(outf);
 display:
-    if (flags >= 0 && sc2 == NULL && !Tombstone && locked)
+    if (flags >= 0 && sc2 == NULL && !Tombstone && why == NULL)
 	goto play_again;
     /*
      * Print the list
      */
     if (flags >= 0)
     {
-	if (!locked)
+	if (why != NULL)
 	{
 	    move(LINES - 4 - Numscores, 0);
 	    clrtoeol();
-	    printw("The score file was kept locked, and this score is not in it.");
+	    printw("The score file %s%s.", why,
+		Noscore ? "" : ", and this score is not in it");
 	}
 	move(LINES - 3 - Numscores, 0);
 	printw("Top %s %s:", Numname, Allscore ? "Scores" : "Rogueists");
@@ -180,8 +189,9 @@ display:
     }
     else
     {
-	if (!locked)
-	    printf("The score file was kept locked, and this score is not in it.\n");
+	if (why != NULL)
+	    printf("The score file %s%s.\n", why,
+		Noscore ? "" : ", and this score is not in it");
 	printf("Top %s %s:", Numname, Allscore ? "Scores" : "Rogueists");
 	putchar('\n');
 	printf("   Score Name");
