@@ -480,7 +480,7 @@ get_dir()
 		    gotit = FALSE;
 	    }
 	} until (gotit);
-	if (isupper(Dir_ch))
+	if (isupper((unsigned char) Dir_ch))
 	    Dir_ch = tolower(Dir_ch);
 	Last_dir = Dir_ch;
 	last_delt.y = Delta.y;
