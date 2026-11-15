@@ -149,9 +149,7 @@ stomach()
     else
     {
 	oldfood = Food_left;
-	Food_left -= ring_eat(LEFT) + ring_eat(RIGHT) + 1;
-	if (Amulet)
-	    Food_left--;
+	Food_left -= ring_eat(LEFT) + ring_eat(RIGHT) + 1 - Amulet;
 
 	if (Food_left < MORETIME && oldfood >= MORETIME)
 	{
