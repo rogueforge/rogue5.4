@@ -14,6 +14,7 @@
 
 #include <stdarg.h>
 #include <time.h>
+#include <unistd.h>
 
 /*
  * Don't change the constants, since they are used for sizes in many
@@ -52,9 +53,9 @@ extern struct ltchars	Ltc;
  * Function types
  */
 
-char	*brk(), *charge_str(), *choose_str(), *ctime(), *getenv(),
+char	*charge_str(), *choose_str(), *ctime(), *getenv(),
 	*inv_name(), *killname(), *malloc(), *nothing(), *nullstr(),
-	*num(), *pick_color(), *ring_num(), *sbrk(), *set_mname(),
+	*num(), *pick_color(), *ring_num(), *set_mname(),
 	*strcat(), *strcpy(), *type_name(), *unctrl(),
 	*vowelstr();
 
@@ -67,5 +68,3 @@ int	auto_save(), come_down(), doctor(), endit(), land(), leave(),
 #ifdef CHECKTIME
 int	checkout();
 #endif
-
-long	lseek();
