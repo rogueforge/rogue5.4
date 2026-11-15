@@ -381,12 +381,22 @@ char *str;
  * total_winner:
  *	Code for a winner
  */
+int Endsig;			/* a signal ended the wait for a space */
+
+static void
+endwait(sig)
+int sig;
+{
+    Endsig = sig;
+}
+
 total_winner()
 {
     register THING *obj;
     register struct obj_info *op;
     register int worth;
     register int oldpurse;
+    struct sigaction sa, oterm, oquit;
 
     clear();
     standout();
@@ -406,7 +416,19 @@ total_winner()
     addstr("a great profit and are admitted to the Fighters' Guild.\n");
     mvaddstr(LINES - 1, 0, "--Press space to continue--");
     refresh();
+    sa.sa_handler = endwait;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGTERM, &sa, &oterm);
+    sigaction(SIGQUIT, &sa, &oquit);
     rg_space();
+    sigaction(SIGTERM, &oterm, NULL);
+    sigaction(SIGQUIT, &oquit, NULL);
+    if (Endsig != 0)
+    {
+	close(0);
+	open("/dev/null", O_RDONLY);
+    }
     clear();
     mvaddstr(0, 0, "   Worth  Item\n");
     oldpurse = Purse;
