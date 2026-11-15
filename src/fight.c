@@ -369,7 +369,7 @@ register THING *tp;
 swing(at_lvl, op_arm, wplus)
 int at_lvl, op_arm, wplus;
 {
-    return (rnd(20) + wplus >= (20 - at_lvl) - op_arm);
+    return ((int) rnd(20) + wplus >= (20 - at_lvl) - op_arm);
 }
 
 /*
