@@ -165,7 +165,7 @@ display:
 	    move(i++, 0);
 	    if (sc2 == scp)
 		standout();
-	    printw("%2d %5d %s: %s on level %d", scp - top_ten + 1,
+	    printw("%2d %5d %s: %s on level %d", (int) (scp - top_ten) + 1,
 		scp->sc_score, scp->sc_name, reason[scp->sc_flags],
 		scp->sc_level);
 	    if (scp->sc_flags == 0 || scp->sc_flags == 3)
@@ -176,7 +176,7 @@ display:
 	}
 	else
 	{
-	    printf("%2d %5d %s: %s on level %d", scp - top_ten + 1,
+	    printf("%2d %5d %s: %s on level %d", (int) (scp - top_ten) + 1,
 		scp->sc_score, scp->sc_name, reason[scp->sc_flags],
 		scp->sc_level);
 	    if (scp->sc_flags == 0 || scp->sc_flags == 3)
@@ -432,7 +432,7 @@ bool doart;
  */
 replay()
 {
-    execlp(Progname, Progname, 0);
+    execlp(Progname, Progname, (char *) 0);
     perror(Progname);
     exit(0);
 }

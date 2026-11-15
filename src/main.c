@@ -381,7 +381,7 @@ shell()
 	perror("forking shell");
     else if (pid == 0)
     {
-	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", 0);
+	execl(sh == NULL ? "/bin/sh" : sh, "shell", "-i", (char *) 0);
 	perror("No shelly");
 	exit(-1);
     }
