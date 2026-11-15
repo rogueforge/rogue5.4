@@ -356,13 +356,33 @@ bad:
 /*
  * ucount:
  *	Count number of users on the system
+ *	On a POSIX system, count the logins that getutxent() gives
  */
+#if defined(__OpenBSD__)
+#elif defined(_POSIX_VERSION)
+#include <utmpx.h>
+#else
 #include <utmp.h>
 
 struct utmp buf;
+#endif
 
 ucount()
 {
+#if defined(__OpenBSD__)
+    return 0;			/* it has no getutxent() to ask */
+#elif defined(_POSIX_VERSION)
+    register struct utmpx *up;
+    register int count;
+
+    count = 0;
+    setutxent();
+    while ((up = getutxent()) != NULL)
+	if (up->ut_type == USER_PROCESS)
+	    count++;
+    endutxent();
+    return count;
+#else
     register struct utmp *up;
     register FILE *utmp;
     register int count;
@@ -378,6 +398,7 @@ ucount()
 	    count++;
     fclose(utmp);
     return count;
+#endif
 }
 #endif
 
