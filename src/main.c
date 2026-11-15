@@ -240,11 +240,13 @@ int ignored;
     mvcur(0, COLS - 1, LINES - 1, 0);
     endwin();
     fflush(stdout);
+#ifdef TIOCGLTC
     if (Got_ltc && Orig_dsusp == ('Y' & 037))
     {
 	Ltc.t_dsuspc = Orig_dsusp;
 	ioctl(0, TIOCSLTC, &Ltc);
     }
+#endif
     kill(0, SIGSTOP);		/* send actual signal and suspend process */
 
     /*
@@ -253,11 +255,13 @@ int ignored;
     signal(SIGTSTP, tstp);
     _tty = save;
     stty(_tty_ch, &_tty);
+#ifdef TIOCGLTC
     if (Got_ltc && Orig_dsusp == ('Y' & 037))
     {
 	Ltc.t_dsuspc = Ltc.t_suspc;
 	ioctl(0, TIOCSLTC, &Ltc);
     }
+#endif
     wrefresh(curscr);
 }
 #endif
@@ -371,7 +375,7 @@ shell()
     move(LINES-1, 0);
     refresh();
     endwin();
-#ifdef SIGTSTP
+#ifdef TIOCGLTC
     Ltc.t_dsuspc = Orig_dsusp;
     ioctl(1, TIOCSLTC, &Ltc);
 #endif
@@ -403,7 +407,7 @@ shell()
 	fflush(stdout);
 	noecho();
 	crmode();
-#ifdef SIGTSTP
+#ifdef TIOCGLTC
 	Ltc.t_dsuspc = Ltc.t_suspc;
 	ioctl(1, TIOCSLTC, &Ltc);
 #endif
