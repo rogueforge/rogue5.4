@@ -583,5 +583,5 @@ char *ts, *ns;
  */
 flush_type()
 {
-    ioctl(0, TIOCFLUSH, 2);
+    flushinp();
 }

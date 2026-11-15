@@ -231,9 +231,6 @@ register int number, sides;
 tstp(ignored)
 int ignored;
 {
-    struct sgttyb save;
-
-    save = _tty;
     /*
      * leave nicely
      */
@@ -253,8 +250,8 @@ int ignored;
      * start back up again
      */
     signal(SIGTSTP, tstp);
-    _tty = save;
-    stty(_tty_ch, &_tty);
+    crmode();
+    noecho();
 #ifdef TIOCGLTC
     if (Got_ltc && Orig_dsusp == ('Y' & 037))
     {
@@ -279,7 +276,7 @@ playit()
      * set up defaults for slow terminals
      */
 
-    if (_tty.sg_ospeed <= B1200)
+    if (baudrate() <= 1200)
     {
 	Terse = TRUE;
 	Jump = TRUE;
