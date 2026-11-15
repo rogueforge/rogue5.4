@@ -112,6 +112,7 @@ char **envp;
 	    Purse = rnd(100) + 1;
 	    Level = rnd(100) + 1;
 	    initscr();
+	    getmaxyx(stdscr, LINES, COLS);
 	    crmode();
 	    getltchars();
 	    death(death_monst());
@@ -131,6 +132,7 @@ char **envp;
     fflush(stdout);
 
     initscr();				/* Start up cursor package */
+    getmaxyx(stdscr, LINES, COLS);
     init_probs();			/* Set up prob tables for objects */
     init_player();			/* Set up initial Player stats */
     init_names();			/* Set up names of scrolls */

@@ -122,6 +122,11 @@ setup()
     sigset_t set;
 #endif
 
+    sprintf(Prbuf, "%d", LINES);
+    setenv("LINES", Prbuf, 1);
+    sprintf(Prbuf, "%d", COLS);
+    setenv("COLUMNS", Prbuf, 1);
+
     signal(SIGHUP, auto_save);
 #ifndef DUMP
     signal(SIGILL, auto_save);

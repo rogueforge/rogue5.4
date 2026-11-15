@@ -78,6 +78,7 @@ int No_move = 0;			/* Number of turns held in place */
 int Purse = 0;				/* How much gold he has */
 int Quiet = 0;				/* Number of quiet turns */
 int Vf_hit = 0;				/* Number of times flytrap has hit */
+int rg_lines, rg_cols;			/* Size of the screen */
 int A_class[MAXARMORS] = {		/* Armor class for each armor type */
 	8,      /* LEATHER */
 	7,      /* RING_MAIL */
@@ -119,6 +120,7 @@ THING *Lvl_obj = NULL;			/* List of objects on this level */
 THING *Mlist = NULL;			/* List of monsters on the level */
 
 WINDOW *Hw = NULL;			/* Used as a scratch window */
+WINDOW *Kw = NULL;			/* A copy of the screen */
 
 #define INIT_STATS { 16, 0, 1, 10, 12, "1x4", 12 }
 
