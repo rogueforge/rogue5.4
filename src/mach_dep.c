@@ -113,6 +113,7 @@ setup()
     int auto_save(), quit(), endit(), tstp();
 #ifdef CHECKTIME
     int checkout();
+    sigset_t set;
 #endif
 
     signal(SIGHUP, auto_save);
@@ -136,6 +137,9 @@ setup()
 #endif
 #ifdef CHECKTIME
     signal(SIGALRM, checkout);
+    sigemptyset(&set);
+    sigaddset(&set, SIGALRM);
+    sigprocmask(SIG_UNBLOCK, &set, (sigset_t *) NULL);
     alarm(CHECKTIME * 60);
     Num_checks = 0;
 #endif
@@ -249,6 +253,7 @@ author()
 checkout()
 {
     int checktime;
+    sigset_t set;
     static char *msgs[] = {
 	"The load is too high to be playing.  Please leave in %.2f minutes",
 	"Please save your game.  You have %.2f minutes",
@@ -256,6 +261,9 @@ checkout()
     };
 
     signal(SIGALRM, checkout);
+    sigemptyset(&set);
+    sigaddset(&set, SIGALRM);
+    sigprocmask(SIG_UNBLOCK, &set, (sigset_t *) NULL);
     if (too_much())
     {
 	if (author())
