@@ -467,6 +467,8 @@ struct monster {
  * External variables
  */
 
+bool	save_game();
+
 extern bool	After, Again, Allscore, Amulet, Door_stop, Fight_flush,
 		Firstmove, Has_hit, Inv_describe, Jump, Kamikaze,
 		Lower_msg, Move_on, Msg_esc, Noscore,

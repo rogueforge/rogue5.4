@@ -43,7 +43,9 @@ char monst;
     int (*fp)();
     int uid;
     bool locked = TRUE;
+    bool norec;
 
+    norec = !rg_result(amount, flags, monst);
     start_score();
 
     if (flags >= 0)
@@ -210,6 +212,8 @@ play_again:
 	    ioctl(1, TIOCSLTC, &Ltc);
 	}
 #endif
+	if (norec)
+	    printf("Sorry, no record of this game could be written.\n");
 	if (i == 'r' || i == 'R')
 	    replay();
 	exit(0);
@@ -366,7 +370,7 @@ total_winner()
     addstr("a great profit and are admitted to the Fighters' Guild.\n");
     mvaddstr(LINES - 1, 0, "--Press space to continue--");
     refresh();
-    wait_for(' ');
+    rg_space();
     clear();
     mvaddstr(0, 0, "   Worth  Item\n");
     oldpurse = Purse;

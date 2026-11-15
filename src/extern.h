@@ -27,6 +27,18 @@ extern int rg_lines, rg_cols;
 #endif
 #define CTRL(c)		(c & 037)
 
+/*
+ * While a saved game is played back, nothing is drawn: see rg.c
+ */
+#undef refresh
+#define refresh()	rg_wrefresh(stdscr)
+#define wrefresh(win)	rg_wrefresh(win)
+#undef erasechar
+#define erasechar()	rg_erasechar()
+#undef killchar
+#define killchar()	rg_killchar()
+#undef CHECKTIME		/* the load check breaks saved games */
+
 #undef unctrl
 
 /*
