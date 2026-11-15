@@ -127,6 +127,10 @@ dump_it:
 			    Inpack--;
 			    if (!pack_room(from_floor, obj))
 				return;
+			    if (op->o_label == NULL)
+				op->o_label = obj->o_label;
+			    else if (obj->o_label != NULL)
+				free(obj->o_label);
 			    goto dump_it;
 			}
 		    }
@@ -233,6 +237,7 @@ bool all;
 	    next(nobj) = NULL;
 	    prev(nobj) = NULL;
 	    nobj->o_count = 1;
+	    nobj->o_label = NULL;
 	}
     }
     else
