@@ -113,6 +113,10 @@ char **envp;
 	    Level = rnd(100) + 1;
 	    initscr();
 	    getmaxyx(stdscr, LINES, COLS);
+	    if (LINES > SCRLINES)	/* the game is played on up to 25 lines */
+		LINES = SCRLINES;
+	    if (COLS > NUMCOLS)			/* of 80 columns */
+		COLS = NUMCOLS;
 	    crmode();
 	    getltchars();
 	    death(death_monst());
@@ -133,6 +137,10 @@ char **envp;
 
     initscr();				/* Start up cursor package */
     getmaxyx(stdscr, LINES, COLS);
+    if (LINES > SCRLINES)		/* the game is played on up to 25 lines */
+	LINES = SCRLINES;
+    if (COLS > NUMCOLS)			/* of 80 columns */
+	COLS = NUMCOLS;
     init_probs();			/* Set up prob tables for objects */
     init_player();			/* Set up initial Player stats */
     init_names();			/* Set up names of scrolls */

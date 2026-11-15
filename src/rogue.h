@@ -24,6 +24,7 @@ int	_putchar();
 #define MAXPASS		13	/* upper limit on number of passages */
 #define NUMLINES	24
 #define NUMCOLS		80
+#define SCRLINES	25	/* the most lines the game plays on */
 #define STATLINE	(NUMLINES - 1)
 #define BORE_LEVEL	50
 
