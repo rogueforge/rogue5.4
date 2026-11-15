@@ -428,7 +428,7 @@ shell()
      */
     if ((pid = fork()) < 0)
 	perror("forking shell");
-    else if (pid == 0)
+    if (pid == 0)
     {
 	signal(SIGINT, SIG_DFL);
 	close(Fd);
@@ -444,7 +444,8 @@ shell()
     {
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
-	while (waitpid(pid, &ret_status, 0) != pid && errno != ECHILD)
+	while (pid > 0 && waitpid(pid, &ret_status, 0) != pid
+	    && errno != ECHILD)
 	    continue;
 #ifdef notdef
 	signal(SIGINT, quit);
