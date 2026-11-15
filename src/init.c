@@ -412,6 +412,7 @@ struct obj_info *info;
 int bound;
 {
     register struct obj_info *end;
+    register int ch;
 
     if (info[bound - 1].oi_prob == 100)
 	return;
@@ -420,7 +421,7 @@ int bound;
 	printf("%3d%% %s\n", info->oi_prob, info->oi_name);
     printf("[hit RETURN to continue]");
     fflush(stdout);
-    while (getchar() != '\n')
+    while ((ch = getchar()) != '\n' && ch != EOF)
 	continue;
 }
 #endif
