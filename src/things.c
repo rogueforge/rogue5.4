@@ -548,7 +548,7 @@ char *arg;
 		    leaveok(sw, TRUE);
 		    wrefresh(sw);
 		}
-		touchoverlap(sw, stdscr);
+		touchwin(stdscr);
 		delwin(sw);
 	    }
 	    else
