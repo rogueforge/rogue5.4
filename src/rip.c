@@ -259,7 +259,7 @@ char monst;
 	time(&date);
 	lt = localtime(&date);
 	mvaddstr(9, center(killer), killer);
-	sprintf(Prbuf, "19%02d", lt->tm_year);
+	sprintf(Prbuf, "%4d", 1900 + lt->tm_year);
 	mvaddstr(10, center(Prbuf), Prbuf);
     }
     move(LINES - 1, 0);
