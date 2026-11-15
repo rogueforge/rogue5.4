@@ -10,6 +10,7 @@
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/time.h>
+#include <sys/resource.h>
 #include <pwd.h>
 #include <ctype.h>
 #include "rogue.h"
@@ -44,6 +45,7 @@ char monst;
     int uid;
     bool locked = TRUE;
     bool norec;
+    struct rlimit lim;
 
     norec = !rg_result(amount, flags, monst);
     start_score();
@@ -129,6 +131,9 @@ char monst;
     /*
      * Update the list file
      */
+    if (getrlimit(RLIMIT_FSIZE, &lim) == 0
+	&& lim.rlim_cur < Numscores * sizeof (SCORE))
+	    sc2 = NULL;
     if (sc2 != NULL)
     {
 	fp = signal(SIGINT, SIG_IGN);
