@@ -302,7 +302,7 @@ register THING *mp;
 			remove_mon(&mp->t_pos, mp, FALSE);
 			steal = leave_pack(steal, TRUE, FALSE);
 			msg("she stole %s!", inv_name(steal, TRUE));
-			discard(steal);
+			discard_obj(steal);
 			ch = TRUE;
 		    }
 		}
@@ -604,7 +604,7 @@ bool waskill;
 	if (waskill)
 	    fall(obj, FALSE);
 	else
-	    discard(obj);
+	    discard_obj(obj);
     }
     moat(mp->y, mp->x) = NULL;
     mvaddch(mp->y, mp->x, tp->t_oldch);
