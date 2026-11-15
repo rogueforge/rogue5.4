@@ -72,6 +72,7 @@ char monst;
     }
 
     top_ten = (SCORE *) malloc(Numscores * sizeof (SCORE));
+    memset((char *) top_ten, 0, Numscores * sizeof (SCORE));
     endp = &top_ten[Numscores];
     for (scp = top_ten; scp < endp; scp++)
     {
