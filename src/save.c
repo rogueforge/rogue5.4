@@ -250,7 +250,7 @@ char **envp;
 #ifdef MASTER
     if (!Wizard)
 #endif
-	if (sbuf2.st_ino != Sbuf.st_ino || sbuf2.st_dev != Sbuf.st_dev)
+	if (0 && (sbuf2.st_ino != Sbuf.st_ino || sbuf2.st_dev != Sbuf.st_dev))
 	{
 	    printf("Sorry, saved game is not in the same file.\n");
 	    return FALSE;
