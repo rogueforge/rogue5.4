@@ -534,4 +534,4 @@ THING	*find_obj(), *get_item(), *leave_pack(), *new_item(),
 
 struct room	*roomin();
 
-char	add_line(), *unctrl();
+char	add_line();

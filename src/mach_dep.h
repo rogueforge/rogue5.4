@@ -56,7 +56,7 @@ extern struct ltchars	Ltc;
 char	*charge_str(), *choose_str(), *ctime(), *getenv(),
 	*inv_name(), *killname(), *malloc(), *nothing(), *nullstr(),
 	*num(), *pick_color(), *ring_num(), *set_mname(),
-	*strcat(), *strcpy(), *type_name(), *unctrl(),
+	*strcat(), *strcpy(), *type_name(),
 	*vowelstr();
 
 int	msg(char *fmt, ...), addmsg(char *fmt, ...);
