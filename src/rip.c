@@ -41,6 +41,7 @@ char monst;
     register SCORE *sc2;
     register SCORE *top_ten, *endp;
     register FILE *outf;
+    register char *np;
     int (*fp)();
     int uid;
     bool locked = TRUE;
@@ -177,6 +178,10 @@ display:
     {
 	if (!scp->sc_score || scp->sc_flags > 3)
 	    break;
+	scp->sc_name[MAXSTR - 1] = '\0';
+	for (np = scp->sc_name; *np != '\0'; np++)
+	    if (*np < ' ' || *np > '~')
+		*np = '?';
 	if (flags >= 0)
 	{
 	    move(i++, 0);
