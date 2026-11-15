@@ -246,9 +246,10 @@ char **envp;
 #endif
 
     environ = envp;
-    strcpy(File_name, file);
+    if (strlen(file) < MAXSTR)
+	strcpy(File_name, file);
     srand(getpid());
-    return rg_play(File_name, inf, sbuf2.st_mtime);
+    return rg_play(file, inf, sbuf2.st_mtime);
 }
 
 /*

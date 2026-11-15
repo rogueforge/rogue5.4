@@ -414,15 +414,7 @@ register char *str;
 		     */
 		    for (str = sp + 1; *str == '='; str++)
 			continue;
-		    if (*str == '~')
-		    {
-			strcpy((char *) op->o_opt, Home);	  /* NOSTRICT */
-			start = (char *) op->o_opt + strlen(Home);/* NOSTRICT */
-			while (*++str == '/')
-			    continue;
-		    }
-		    else
-			start = (char *) op->o_opt;	/* NOSTRICT */
+		    start = (char *) op->o_opt;		/* NOSTRICT */
 		    /*
 		     * Skip to end of string value
 		     */
@@ -443,7 +435,26 @@ register char *str;
 			    }
 		    }
 		    else
+		    {
 			strucpy(start, str, sp - str);
+			/*
+			 * A ~ is the home directory where the two fit
+			 * together
+			 */
+			if (*str == '~')
+			{
+			    char rest[MAXSTR];
+
+			    for (str++; str < sp && *str == '/'; str++)
+				continue;
+			    strucpy(rest, str, sp - str);
+			    if (strlen(Home) + strlen(rest) < MAXSTR)
+			    {
+				strcpy(start, Home);
+				strcat(start, rest);
+			    }
+			}
+		    }
 		}
 		break;
 	    }
