@@ -11,6 +11,7 @@
 #include <errno.h>
 #include <sys/wait.h>
 #include <pwd.h>
+#include <term.h>
 #include "rogue.h"
 
 /*
@@ -184,9 +185,9 @@ fatal(s)
 char *s;
 {
     mvcur(0, COLS - 1, LINES - 1, 0);
-    if (CE)
+    if (tigetstr("el") != NULL)
     {
-	tputs(CE, 1, _putchar);
+	putp(tigetstr("el"));
 	endwin();
     }
     else
@@ -282,7 +283,7 @@ playit()
 	Jump = TRUE;
 	See_floor = FALSE;
     }
-    if (!CE)
+    if (tigetstr("el") == NULL)
 	Inv_type = INV_CLEAR;
 
     /*

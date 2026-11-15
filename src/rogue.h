@@ -519,7 +519,7 @@ char	*charge_str(), *choose_str(), *inv_name(), *killname(),
 	*nullstr(), *num(), *pick_color(), *ring_num(),
 	*set_mname(), *type_name(), *vowelstr();
 
-int	_putchar(), close(), exit();
+int	close(), exit();
 
 bool	dropcheck(), find_floor(), pack_room();
 
