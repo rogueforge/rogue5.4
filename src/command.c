@@ -486,7 +486,7 @@ foundone:
 			    waddch(stdscr, *fp);
 			    if (!Terse)
 				addmsg("you found ");
-			    msg(found);
+			    msg(*fp == PASSAGE ? "a secret passage" : found);
 			}
 			fp[1] |= F_REAL;
 			Count = 0;
