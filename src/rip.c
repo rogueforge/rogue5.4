@@ -141,40 +141,48 @@ display:
      * Print the list
      */
     if (flags >= 0)
-	fp = printw;
-    else
-	fp = printf;
-    if (fp == printw)
+    {
 	move(LINES - 3 - Numscores, 0);
-    (*fp)("Top %s %s:", Numname, Allscore ? "Scores" : "Rogueists");
-    if (fp == printw)
+	printw("Top %s %s:", Numname, Allscore ? "Scores" : "Rogueists");
 	move(LINES - 2 - Numscores, 0);
-    else
-	putchar('\n');
-    (*fp)("   Score Name");
-    if (fp == printw)
+	printw("   Score Name");
 	move(LINES - 1 - Numscores, 0);
+    }
     else
+    {
+	printf("Top %s %s:", Numname, Allscore ? "Scores" : "Rogueists");
 	putchar('\n');
+	printf("   Score Name");
+	putchar('\n');
+    }
     i = LINES - Numscores - 1;
     for (scp = top_ten; scp < endp; scp++)
     {
 	if (!scp->sc_score)
 	    break;
-	if (fp == printw)
+	if (flags >= 0)
 	{
 	    move(i++, 0);
 	    if (sc2 == scp)
 		standout();
+	    printw("%2d %5d %s: %s on level %d", scp - top_ten + 1,
+		scp->sc_score, scp->sc_name, reason[scp->sc_flags],
+		scp->sc_level);
+	    if (scp->sc_flags == 0 || scp->sc_flags == 3)
+		printw(" by %s", killname((char) scp->sc_monster, TRUE));
+	    printw("\n");
+	    if (sc2 == scp)
+		standend();
 	}
-	(*fp)("%2d %5d %s: %s on level %d", scp - top_ten + 1,
-	    scp->sc_score, scp->sc_name, reason[scp->sc_flags],
-	    scp->sc_level);
-	if (scp->sc_flags == 0 || scp->sc_flags == 3)
-	    (*fp)(" by %s", killname((char) scp->sc_monster, TRUE));
-	(*fp)("\n");
-	if (sc2 == scp && fp == printw)
-	    standend();
+	else
+	{
+	    printf("%2d %5d %s: %s on level %d", scp - top_ten + 1,
+		scp->sc_score, scp->sc_name, reason[scp->sc_flags],
+		scp->sc_level);
+	    if (scp->sc_flags == 0 || scp->sc_flags == 3)
+		printf(" by %s", killname((char) scp->sc_monster, TRUE));
+	    printf("\n");
+	}
     }
     if (flags >= 0)
     {
