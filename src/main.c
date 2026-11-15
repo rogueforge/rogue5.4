@@ -431,6 +431,7 @@ shell()
     else if (pid == 0)
     {
 	signal(SIGINT, SIG_DFL);
+	close(Fd);
 #ifdef SIGXFSZ
 	signal(SIGXFSZ, SIG_DFL);
 #endif
