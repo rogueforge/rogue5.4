@@ -12,6 +12,8 @@
  * $Revision: 1.4 $, $Date: 85/03/31 19:20:07 $
  */
 
+#include <stdarg.h>
+
 /*
  * Don't change the constants, since they are used for sizes in many
  * places in the program.
@@ -54,6 +56,8 @@ char	*brk(), *charge_str(), *choose_str(), *ctime(), *getenv(),
 	*num(), *pick_color(), *ring_num(), *sbrk(), *set_mname(),
 	*sprintf(), *strcat(), *strcpy(), *type_name(), *unctrl(),
 	*vowelstr();
+
+int	msg(char *fmt, ...), addmsg(char *fmt, ...);
 
 int	auto_save(), come_down(), doctor(), endit(), land(), leave(),
 	nohaste(), quit(), rollwand(), runners(), sight(), stomach(),
