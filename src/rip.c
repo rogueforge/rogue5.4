@@ -233,6 +233,7 @@ display:
     if (flags >= 0)
     {
 play_again:
+	free((char *) top_ten);
 	mvaddstr(LINES - 1, center(Replay_prompt), Replay_prompt);
 	wrefresh(stdscr);
 	flush_type();
@@ -254,6 +255,7 @@ play_again:
 	    replay();
 	exit(0);
     }
+    free((char *) top_ten);
 }
 
 /*
