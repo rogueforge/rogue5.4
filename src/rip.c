@@ -173,7 +173,7 @@ display:
     i = LINES - Numscores - 1;
     for (scp = top_ten; scp < endp; scp++)
     {
-	if (!scp->sc_score)
+	if (!scp->sc_score || scp->sc_flags > 3)
 	    break;
 	if (flags >= 0)
 	{
