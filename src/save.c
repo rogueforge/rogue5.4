@@ -136,6 +136,7 @@ register FILE *savef;
 {
     register char *ep;
     int creat();
+    extern int (*tstp_handler)();
 
     mvcur(0, COLS - 1, LINES - 1, 0);
     if (tigetstr("el") == NULL)
@@ -143,6 +144,9 @@ register FILE *savef;
     else
 	putp(tigetstr("el"));
     endwin();
+#ifdef SIGTSTP
+    signal(SIGTSTP, tstp_handler == (int (*)()) SIG_IGN ? SIG_IGN : SIG_DFL);
+#endif
 #ifdef TIOCGLTC
     Ltc.t_dsuspc = Orig_dsusp;
     ioctl(1, TIOCSLTC, &Ltc);
