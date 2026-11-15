@@ -93,6 +93,7 @@ over:
     {
 	msg("you are being held");
 	To_death = FALSE;
+	Running = FALSE;
 	return;
     }
     else if (!(fl & F_REAL) && ch == FLOOR)
