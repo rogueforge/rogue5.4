@@ -43,6 +43,7 @@ char monst;
     register FILE *outf;
     register char *np;
     int (*fp)();
+    int (*oint)(), (*oquit)();
     int uid;
     bool locked = TRUE;
     bool norec;
@@ -50,6 +51,11 @@ char monst;
     struct rlimit lim;
     sigset_t set, oset;
 
+    if (flags >= 0)		/* nothing ends a game before its score is written */
+    {
+	oint = signal(SIGINT, SIG_IGN);
+	oquit = signal(SIGQUIT, SIG_IGN);
+    }
     norec = !rg_result(amount, flags, monst);
     start_score();
 
@@ -233,6 +239,11 @@ display:
     if (flags >= 0)
     {
 play_again:
+	if (flags >= 0)		/* the last wait can be cut short */
+	{
+	    signal(SIGINT, oint);
+	    signal(SIGQUIT, oquit);
+	}
 	free((char *) top_ten);
 	mvaddstr(LINES - 1, center(Replay_prompt), Replay_prompt);
 	wrefresh(stdscr);
