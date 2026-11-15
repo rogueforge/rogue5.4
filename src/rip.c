@@ -49,12 +49,16 @@ char monst;
     bool norec;
     char *why;
     struct rlimit lim;
-    sigset_t set, oset;
+    sigset_t set, oset, hold, ohold;
 
     if (flags >= 0)		/* nothing ends a game before its score is written */
     {
 	oint = signal(SIGINT, SIG_IGN);
 	oquit = signal(SIGQUIT, SIG_IGN);
+	sigemptyset(&hold);	/* a hangup or a terminate waits for it */
+	sigaddset(&hold, SIGHUP);
+	sigaddset(&hold, SIGTERM);
+	sigprocmask(SIG_BLOCK, &hold, &ohold);
     }
     norec = !rg_result(amount, flags, monst);
     start_score();
@@ -239,12 +243,13 @@ display:
     if (flags >= 0)
     {
 play_again:
+	free((char *) top_ten);
 	if (flags >= 0)		/* the last wait can be cut short */
 	{
 	    signal(SIGINT, oint);
 	    signal(SIGQUIT, oquit);
+	    sigprocmask(SIG_SETMASK, &ohold, (sigset_t *) NULL);
 	}
-	free((char *) top_ten);
 	mvaddstr(LINES - 1, center(Replay_prompt), Replay_prompt);
 	wrefresh(stdscr);
 	flush_type();
