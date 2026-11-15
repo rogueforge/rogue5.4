@@ -227,7 +227,7 @@ save_throw(which, tp)
 int which;
 THING *tp;
 {
-    register unsigned need;
+    register int need;
 
     need = 14 + which - tp->t_stats.s_lvl / 2;
     return (roll(1, 20) >= need);
