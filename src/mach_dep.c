@@ -39,6 +39,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/file.h>
+#include <fcntl.h>
 
 #ifdef SCOREFILE
 
@@ -97,15 +98,28 @@ init_check()
 open_score()
 {
     register int i;
+#ifdef SCOREFILE
+    struct stat sbuf, sbuf2;
+#endif
 
     while ((i = open("/dev/null", O_RDWR)) >= 0 && i < 3)
 	continue;
     if (i >= 3)
 	close(i);
 #ifdef SCOREFILE
-    if ((Fd = open(SCOREFILE, 2)) >= 0 && Fd < 3)
+    if (lstat(SCOREFILE, &sbuf) < 0 || (sbuf.st_mode & S_IFMT) != S_IFREG)
+	Fd = -1;
+    else if (sbuf.st_nlink != 1)
     {
-	close(Fd);		/* there was no /dev/null to open there */
+	fprintf(stderr, "rogue: %s has more than one name; no scores are kept\n",
+	    SCOREFILE);
+	Fd = -1;
+    }
+    else if ((Fd = open(SCOREFILE, O_RDWR|O_NONBLOCK|O_NOFOLLOW)) >= 0
+	&& (Fd < 3 || fstat(Fd, &sbuf2) < 0
+	|| sbuf2.st_dev != sbuf.st_dev || sbuf2.st_ino != sbuf.st_ino))
+    {
+	close(Fd);
 	Fd = -1;
     }
 #else
