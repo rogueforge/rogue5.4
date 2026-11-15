@@ -190,7 +190,7 @@ over:
 		    }
 		    Delta.y += Hero.y;
 		    Delta.x += Hero.x;
-		    if ((mp = moat(Delta.y, Delta.x)) == NULL
+		    if (Delta.x < 0 || (mp = moat(Delta.y, Delta.x)) == NULL
 			|| !see_monst(mp) && !on(Player, SEEMONST))
 		    {
 			if (!Terse)
@@ -270,8 +270,7 @@ over:
 		    if (get_dir()) {
 			Delta.y += Hero.y;
 			Delta.x += Hero.x;
-			fp = &flat(Delta.y, Delta.x);
-			if (chat(Delta.y, Delta.x) != TRAP)
+			if (Delta.x < 0 || chat(Delta.y, Delta.x) != TRAP)
 			{
 			    if (!Terse)
 				addmsg("You have found ");
@@ -280,6 +279,7 @@ over:
 			else if (on(Player, ISHALU))
 			    msg(Tr_name[rnd(NTRAPS)]);
 			else {
+			    fp = &flat(Delta.y, Delta.x);
 			    msg(Tr_name[*fp & F_TMASK]);
 			    *fp |= F_SEEN;
 			}
@@ -466,6 +466,8 @@ search()
 	for (x = Hero.x - 1; x <= ex; x++)
 	{
 	    if (y == Hero.y && x == Hero.x)
+		continue;
+	    if (x < 0 || x >= NUMCOLS)
 		continue;
 	    fp = &chat(y, x);
 	    if (!(fp[1] & F_REAL))
