@@ -286,7 +286,7 @@ checkout()
 /* VARARGS1 */
 chmsg(fmt, arg)
 char *fmt;
-int arg;
+double arg;
 {
     if (!In_shell)
 	msg(fmt, arg);
